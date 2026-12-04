@@ -104,6 +104,12 @@ We use default values of render plans with the `render.yaml` file, if you want t
 
 :::
 
+## Appdonia
+
+<a href="https://appdonia.com/self-host/automatisch">
+  <img src="https://appdonia.com/images/badges/deploy-on-appdonia.svg" alt="Deploy on Appdonia">
+</a>
+
 ## Production setup
 
 If you need to change any other environment variables for your production setup, let's check out the [environment variables](/advanced/configuration#environment-variables) section of the configuration page.
