@@ -71,6 +71,7 @@ The following integrations are currently supported by Automatisch.
 - [Stripe](/apps/stripe/triggers)
 - [SurveyMonkey](/apps/surveymonkey/triggers)
 - [Telegram](/apps/telegram-bot/actions)
+- [Tensorust](/apps/tensorust/triggers)
 - [Todoist](/apps/todoist/triggers)
 - [Together AI](/apps/together-ai/actions)
 - [Trello](/apps/trello/actions)
