@@ -688,6 +688,15 @@ export default async () => {
             ],
           },
           {
+            text: 'Tensorust',
+            collapsible: true,
+            collapsed: true,
+            items: [
+              { text: 'Triggers', link: '/apps/tensorust/triggers' },
+              { text: 'Connection', link: '/apps/tensorust/connection' },
+            ],
+          },
+          {
             text: 'Todoist',
             collapsible: true,
             collapsed: true,
