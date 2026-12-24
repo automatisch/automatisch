@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1280" fill="none">
+  <title>FileFerry</title>
+  <desc>A folded document F above a bridge and flowing turquoise ribbon.</desc>
+  <defs>
+    <linearGradient id="document" x1="270" y1="200" x2="870" y2="800" gradientUnits="userSpaceOnUse"><stop stop-color="#064DFF"/><stop offset="1" stop-color="#0032CC"/></linearGradient>
+    <linearGradient id="fold" x1="756" y1="190" x2="941" y2="380" gradientUnits="userSpaceOnUse"><stop stop-color="#22AFFF"/><stop offset="1" stop-color="#409FFF"/></linearGradient>
+    <linearGradient id="ribbon" x1="280" y1="850" x2="970" y2="1000" gradientUnits="userSpaceOnUse"><stop stop-color="#00D8CC"/><stop offset="1" stop-color="#00C9BB"/></linearGradient>
+  </defs>
+  <path fill="url(#document)" d="M440 190H755L942 377V405Q942 428 918 428H512Q447 428 447 493V523H855Q885 523 875 548L850 608Q842 626 815 626H625Q435 626 244 830V410Q244 190 440 190Z"/>
+  <path fill="#002BA9" d="M755 190 942 377V404Q942 425 917 425H805Q741 425 741 365Z"/>
+  <path fill="url(#fold)" d="M755 190 942 377H815Q755 377 755 317Z"/>
+  <path fill="#0645E8" fill-rule="evenodd" d="M244 929Q255 795 427 710Q605 621 758 708Q910 782 1008 731L1008 820Q899 890 754 824Q608 759 476 805Q321 858 244 972ZM475 802V764A35 35 0 0 1 545 764V784ZM595 784V751A34 34 0 0 1 663 751V790ZM715 805V766A35 35 0 0 1 785 766V829Z"/>
+  <path fill="#009EAA" d="M245 984Q323 865 492 824Q645 787 789 856Q918 917 1008 778V842Q999 918 917 916Q865 918 767 879Q635 826 548 884Q477 932 477 1042V1067Q477 1093 452 1093H270Q244 1093 244 1067Z"/>
+  <path fill="url(#ribbon)" d="M244 959Q267 875 457 810Q620 751 770 806Q914 855 1008 731V782Q984 863 916 878Q864 892 776 852Q625 785 514 869Q406 949 406 1093H270Q244 1093 244 1067Z"/>
+</svg>
