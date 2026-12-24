@@ -206,6 +206,15 @@ export default async () => {
             ],
           },
           {
+            text: 'FileFerry',
+            collapsible: true,
+            collapsed: true,
+            items: [
+              { text: 'Actions', link: '/apps/fileferry/actions' },
+              { text: 'Connection', link: '/apps/fileferry/connection' },
+            ],
+          },
+          {
             text: 'Filter',
             collapsible: true,
             collapsed: true,
