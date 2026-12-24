@@ -1,8 +1,15 @@
 export const gateway = 'https://gateway.ephemeral-files.appcache.net/v1/files';
 
+export const fileApi =
+  /^https:\/\/[a-z0-9-]+\.ephemeral-files\.appcache\.net\/v1\/files$/;
+
 // Automatisch also exposes a generic API Request action for connected apps.
 export function addAuthHeader($, config) {
-  if (!/^\/[a-z][a-z0-9/-]*$/i.test(config.url) || config.headers.has('host')) {
+  if (
+    !fileApi.test(config.baseURL) ||
+    !/^\/[a-z][a-z0-9/-]*$/i.test(config.url) ||
+    config.headers.has('host')
+  ) {
     throw new Error('Use a relative FileFerry endpoint such as /quota.');
   }
   config.maxRedirects = 0;

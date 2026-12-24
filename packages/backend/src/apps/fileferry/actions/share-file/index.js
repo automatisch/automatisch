@@ -50,7 +50,7 @@ export default defineAction({
       required: false,
       variables: true,
       description:
-        'Optional. Use a unique file password. Flow editors may see this field.',
+        'Optional. Use a unique file password. This value is stored in flow settings and run history.',
     },
     {
       label: 'Logo URL',

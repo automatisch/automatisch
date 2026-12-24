@@ -1,6 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createHash } from 'node:crypto';
 import nock from 'nock';
+import processActionStep from '@/engine/action/process.js';
+import { createFlow } from '@/factories/flow.js';
+import { createStep } from '@/factories/step.js';
+import { createConnection } from '@/factories/connection.js';
+import { createExecution } from '@/factories/execution.js';
 import globalVariable from '@/engine/global-variable.js';
 import getApp from '@/helpers/get-app.js';
 
@@ -65,6 +70,86 @@ describe('FileFerry', () => {
     scope.done();
   });
 
+  it('maps binary HTTP Request output through a saved flow with a FileFerry connection', async () => {
+    const flow = await createFlow();
+    const flowId = flow.id;
+    const connection = await createConnection({
+      userId: flow.userId,
+      key: 'fileferry',
+      formattedData: { screenName: 'Reports', uploadToken: 'account' },
+    });
+    const execution = await createExecution({ flowId });
+    const action = {
+      flowId,
+      type: 'action',
+      appKey: 'fileferry',
+      connectionId: connection.id,
+    };
+    const credits = await createStep({ ...action, key: 'getCredits' });
+    const source = await createStep({
+      flowId,
+      type: 'action',
+      appKey: 'http-request',
+      key: 'customRequest',
+      parameters: {
+        method: 'GET',
+        url: 'https://example.org/data.bin',
+        headers: [],
+      },
+    });
+    const share = await createStep({
+      ...action,
+      key: 'shareFile',
+      parameters: {
+        fileName: 'data.bin',
+        encoding: 'base64',
+        content: '{{step.' + source.id + '.data}}',
+      },
+    });
+    const bytes = Buffer.from([0, 1, 255, 128]);
+    const downloadUri = base + '/download?id=example';
+    nock('https://example.org')
+      .head('/data.bin')
+      .reply(200, '', { 'content-type': 'application/octet-stream' })
+      .get('/data.bin')
+      .reply(200, bytes);
+    gateway()
+      .get(path + '/quota')
+      .reply(200, {
+        success: true,
+        remainingStorageByteDays: 10,
+        remainingBandwidthBytes: 20,
+      })
+      .post(path + '/reserve')
+      .reply(200, ticket);
+    upload()
+      .post(path + '/part', {
+        objectId: 'example',
+        offset: 0,
+        data: bytes.toString('base64'),
+      })
+      .reply(200, { success: true })
+      .post(path + '/hash')
+      .reply(200, {
+        success: true,
+        hash: createHash('sha256').update(bytes).digest('hex'),
+      })
+      .post(path + '/finish')
+      .reply(200, { success: true, downloadUri });
+    const execute = async (step) => {
+      const { executionStep } = await processActionStep({
+        flow,
+        stepId: step.id,
+        executionId: execution.id,
+      });
+      expect(executionStep.errorDetails).toBeFalsy();
+      return executionStep.dataOut;
+    };
+    expect((await execute(credits)).remainingStorageByteDays).toBe(10);
+    expect((await execute(source)).data).toBe(bytes.toString('base64'));
+    expect((await execute(share)).downloadUrl).toBe(downloadUri);
+  });
+
   it.each([401, 402, 429, 500])(
     'hides upstream error details on HTTP %i',
     async (status) => {
@@ -82,7 +167,7 @@ describe('FileFerry', () => {
   it('blocks absolute endpoints and redirects on the shared API action', async () => {
     const $ = await context({
       method: 'get',
-      endpoint: 'https://example.org/',
+      endpoint: 'https://example.org/quota',
     });
     await expect(run($, 'apiRequest')).rejects.toThrow(/relative/);
     $.step.parameters.endpoint = '/quota';

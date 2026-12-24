@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { request } from './api.js';
+import { fileApi, gateway, request } from './api.js';
 
 const maxBytes = 25 * 1024 * 1024;
 const chunkSize = 4 * 1024 * 1024;
@@ -34,11 +34,11 @@ function uploadTarget(ticket, token) {
     satelliteToken: key,
     satelliteUriToUploadParts: part,
   } = ticket;
-  const allowed =
-    /^https:\/\/[a-z0-9-]+\.ephemeral-files\.appcache\.net\/v1\/files\/part$/;
+  const base = typeof part === 'string' && part.slice(0, -'/part'.length);
   if (
-    typeof part !== 'string' ||
-    !allowed.test(part) ||
+    !fileApi.test(base) ||
+    base === gateway ||
+    part !== base + '/part' ||
     typeof key !== 'string' ||
     !/^[\w.-]+$/.test(key) ||
     key === token ||
@@ -47,7 +47,6 @@ function uploadTarget(ticket, token) {
   ) {
     throw new Error('Invalid FileFerry upload destination.');
   }
-  const base = part.slice(0, -'/part'.length);
   if (
     ticket.satelliteUriToCalculateHash !== base + '/hash' ||
     ticket.satelliteUriToFinishUpload !== base + '/finish'

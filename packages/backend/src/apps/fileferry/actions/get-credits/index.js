@@ -6,6 +6,7 @@ export default defineAction({
   key: 'getCredits',
   description:
     'Gets the remaining storage in byte-days and download bandwidth in bytes.',
+  arguments: [],
   async run($) {
     $.setActionItem({ raw: await getCredits($) });
   },

@@ -13,6 +13,6 @@ Add **Share file** after the step that produces the report. Set **File name** to
 
 For a PDF, use **HTTP Request → Custom request** to fetch the file first. Map its Base64 `data` output to **File content**, select **Base64**, and use a name ending in `.pdf`. Pasting a URL into the text field shares the URL as text. The decoded file can be up to 25 MiB.
 
-You can set an HTTPS logo URL and a separate download password. Flow editors can see action fields. Use a unique file password and share it separately from the link.
+You can set an HTTPS logo URL and a separate download password. Automatisch stores action inputs, including file content and any download password, in run history. Limit access to flows and their history. Use a unique file password and share it separately from the link.
 
 Testing **Share file** creates a real share and consumes credits. Map `downloadUrl` to the next step, such as an email. The other outputs are `fileName`, `fileSize` in bytes, and `keepForDays` (1–365). Treat the link as private.
